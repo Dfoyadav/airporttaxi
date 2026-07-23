@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AirportTaxi | 24 Hours Taxi Booking Service</title>
+
+<meta name="description" content="AirportTaxi - 24 Hours Airport Taxi Booking Service. Book reliable taxi for Airport, Agra, Mathura, Khatu Shyam, Jaipur, Delhi and Outstation Trips.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f7f7f7;
+color:#222;
+}
+
+header{
+background:#111;
+color:#fff;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#FFD700;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav ul li{
+margin-left:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#fff;
+font-weight:500;
+}
+
+nav ul li a:hover{
+color:#FFD700;
+}
+
+.call-btn{
+background:#FFD700;
+color:#111;
+padding:10px 20px;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+}
+
+.hero{
+
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+height:90vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:#fff;
+padding:20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+.hero a{
+background:#FFD700;
+padding:15px 40px;
+text-decoration:none;
+color:#111;
+font-size:18px;
+font-weight:bold;
+border-radius:40px;
+}
+
+section{
+padding:70px 8%;
+}
+
+.heading{
+text-align:center;
+font-size:35px;
+margin-bottom:40px;
+}
+
+.booking{
+background:#fff;
+max-width:850px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.booking form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.booking input,
+.booking select{
+padding:15px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.booking button{
+grid-column:1/3;
+padding:15px;
+background:#FFD700;
+border:none;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+border-radius:8px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.box{
+background:#fff;
+padding:25px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.box h3{
+margin:15px 0;
+}
+
+.destinations{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.place{
+background:#FFD700;
+padding:20px;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+text-align:center;
+}
+
+footer{
+background:#111;
+color:#fff;
+padding:50px 8%;
+margin-top:50px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+footer ul{
+list-style:none;
+}
+
+footer ul li{
+margin:10px 0;
+}
+
+footer a{
+color:#fff;
+text-decoration:none;
+}
+
+.bottom{
+text-align:center;
+margin-top:30px;
+padding-top:20px;
+border-top:1px solid #555;
+}
+
+.float-call{
+
+position:fixed;
+left:20px;
+bottom:20px;
+
+background:#ff9800;
+
+color:#fff;
+
+padding:15px 20px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+z-index:999;
+
+}
+
+.float-whatsapp{
+
+position:fixed;
+right:20px;
+bottom:20px;
+background:#25D366;
+color:#fff;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+z-index:999;
+
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+}
+
+nav ul{
+margin-top:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:35px;
+}
+
+.booking form{
+grid-template-columns:1fr;
+}
+
+.booking button{
+grid-column:1;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AirportTaxi</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+
+<li><a href="#booking">Book</a></li>
+
+<li><a href="#services">Services</a></li>
+
+<li><a href="#places">Destinations</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<a href="tel:8052647525" class="call-btn">Call Now</a>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>24 Hours Airport Taxi Service</h1>
+
+<p>Safe • Reliable • Affordable Taxi Booking</p>
+
+<p><strong>Call : 8052647525</strong></p>
+
+<a href="#booking">Book Taxi</a>
+
+</div>
+
+</section>
+
+<section id="booking">
+
+<h2 class="heading">Book Your Taxi</h2>
+
+<div class="booking">
+
+    <form action="https://formsubmit.co/dfointernet@gmail.com" method="POST">
+
+        <!-- Disable CAPTCHA after first verification (optional) -->
+        <input type="hidden" name="_captcha" value="false">
+    
+        <!-- Email subject -->
+        <input type="hidden" name="_subject" value="New Taxi Booking">
+    
+        <!-- Redirect after submission -->
+        <input type="hidden" name="_next" value="https://yourwebsite.com/thankyou.html">
+    
+        <input
+            type="text"
+            name="Name"
+            placeholder="Your Name"
+            required>
+    
+        <input
+            type="tel"
+            name="Mobile Number"
+            placeholder="Mobile Number"
+            required>
+    
+        <input
+            type="text"
+            name="Pickup Location"
+            placeholder="Pickup Location"
+            required>
+    
+        <input
+            type="text"
+            name="Drop Location"
+            placeholder="Drop Location"
+            required>
+    
+            <input type="datetime-local" id="pickupDateTime" name="Pickup Date & Time" required>
+
+            <script>
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            
+            document.getElementById("pickupDateTime").min = now.toISOString().slice(0,16);
+            </script>
+    
+        <select name="Car Type" required>
+            <option value="">Select Car</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Innova</option>
+            <option>Ertiga</option>
+        </select>
+    
+        <button type="submit">Book Now</button>
+    
+    </form>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<h2 class="heading">Our Services</h2>
+
+<div class="services">
+
+<div class="box">
+
+<h3>Airport Pickup</h3>
+
+<p>24x7 Airport Pickup and Drop Service.</p>
+
+</div>
+
+<div class="box">
+
+<h3>Outstation Taxi</h3>
+
+<p>Comfortable Taxi for Long Distance Trips.</p>
+
+</div>
+
+<div class="box">
+
+<h3>One Way Taxi</h3>
+
+<p>Affordable One Way Taxi Booking.</p>
+
+</div>
+
+<div class="box">
+
+<h3>Round Trip</h3>
+
+<p>Best Prices for Round Trips.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="places">
+
+<h2 class="heading">Popular Destinations</h2>
+
+<div class="destinations">
+
+<div class="place">Agra</div>
+
+<div class="place">Mathura</div>
+
+<div class="place">Khatu Shyam</div>
+
+<div class="place">Jaipur</div>
+
+<div class="place">Delhi</div>
+
+<div class="place">Vrindavan</div>
+
+<div class="place">Haridwar</div>
+
+<div class="place">Rishikesh</div>
+
+<div class="place">Ayodhya</div>
+
+<div class="place">Lucknow</div>
+
+<div class="place">Chandigarh</div>
+
+<div class="place">Amritsar</div>
+
+</div>
+
+</section>
+
+<footer id="contact">
+
+<div class="footer-grid">
+
+<div>
+
+<h2>AirportTaxi</h2>
+
+<p>24 Hours Taxi Booking Service for Airport and Outstation Trips.</p>
+
+</div>
+
+<div>
+
+<h3>Quick Links</h3>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+
+<li><a href="#">Book Taxi</a></li>
+
+<li><a href="#">Services</a></li>
+
+<li><a href="#">Contact</a></li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3>Popular Routes</h3>
+
+<ul>
+
+<li>Delhi → Agra</li>
+
+<li>Delhi → Mathura</li>
+
+<li>Delhi → Khatu Shyam</li>
+
+<li>Delhi → Jaipur</li>
+
+<li>Delhi → Vrindavan</li>
+
+<li>Delhi → Haridwar</li>
+
+<li>Delhi → Rishikesh</li>
+
+<li>Delhi → Ayodhya</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3>Contact</h3>
+
+<p>📞 8052647525</p>
+
+<p>Available 24 Hours</p>
+
+<p>Email: info@airporttaxi.in</p>
+
+</div>
+
+</div>
+
+<div class="bottom">
+
+© 2026 AirportTaxi. All Rights Reserved. DK Solutions
+
+</div>
+
+</footer>
+
+<a href="tel:8052647525" class="float-call">📞 Call Now</a>
+
+<a href="https://wa.me/918052647525" class="float-whatsapp" target="_blank">WhatsApp</a>
+
+</body>
+</html>
